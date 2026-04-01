@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Claim Your Free Bubble Tea!</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:        #0D1B2A;
+  --surface:   #162233;
+  --surface2:  #1E2F42;
+  --accent1:   #FF6B6B;
+  --accent2:   #FFD93D;
+  --accent3:   #6BCB77;
+  --accent4:   #4ECDC4;
+  --text:      #F0EBE3;
+  --muted:     #8FA3B1;
+  --border:    rgba(255,255,255,0.08);
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-sm: 10px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overscroll-behavior: none; }
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+  position: relative;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 55% 45% at 15% 15%, rgba(78,205,196,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 55% at 88% 80%, rgba(255,107,107,0.10) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 35% at 50% 50%, rgba(255,217,61,0.06) 0%, transparent 65%);
+  pointer-events: none;
+  z-index: 0;
+}
+.wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+  padding: 1.5rem 1.1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  justify-content: center;
+}
+.screen { display: none; flex-direction: column; }
+.screen.active { display: flex; }
+
+/* CARD */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+.deco-bar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent4), var(--accent2), var(--accent1));
+}
+
+/* INTRO */
+#s-intro .card {
+  padding: 2.25rem 1.75rem 2rem;
+  text-align: center;
+  animation: popIn 0.55s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+.tea-icon {
+  font-size: 72px;
+  display: block;
+  margin: 0.25rem 0 1.1rem;
+  line-height: 1;
+  animation: float 3.2s ease-in-out infinite;
+}
+@keyframes float {
+  0%,100% { transform: translateY(0) rotate(-3deg); }
+  50%      { transform: translateY(-10px) rotate(3deg); }
+}
+.gift-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(78,205,196,0.12);
+  color: var(--accent4);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 100px;
+  margin-bottom: 1rem;
+  border: 1px solid rgba(78,205,196,0.25);
+}
+.intro-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(24px, 7vw, 32px);
+  font-weight: 900;
+  color: var(--text);
+  line-height: 1.2;
+  margin-bottom: 0.75rem;
+  overflow-wrap: break-word;
+  word-break: normal;
+  hyphens: none;
+}
+.intro-title em {
+  font-style: italic;
+  color: var(--accent2);
+}
+.intro-sub {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 1.75rem;
+  overflow-wrap: break-word;
+}
+.cta {
+  display: block;
+  width: 100%;
+  padding: 17px 20px;
+  background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);
+  border: none;
+  border-radius: var(--radius-md);
+  color: #1a0a00;
+  font-family: 'Fraunces', serif;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s, opacity 0.12s;
+  box-shadow: 0 8px 28px rgba(255,107,107,0.35);
+  touch-action: manipulation;
+  line-height: 1.3;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+.cta:active { transform: scale(0.97); opacity: 0.9; }
+.small-note {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 1rem;
+  opacity: 0.6;
+  line-height: 1.5;
+}
+
+/* QUIZ */
+#s-quiz .card {
+  padding: 1.5rem 1.5rem 1.75rem;
+  animation: slideUp 0.38s cubic-bezier(0.22,1,0.36,1) both;
+}
+.quiz-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 1.25rem;
+}
+.progress-wrap {
+  flex: 1;
+  height: 6px;
+  background: var(--surface2);
+  border-radius: 100px;
+  overflow: hidden;
+  min-width: 0;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent4), var(--accent2));
+  border-radius: 100px;
+  transition: width 0.45s cubic-bezier(0.22,1,0.36,1);
+}
+.q-counter {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent4);
+  white-space: nowrap;
+  min-width: 34px;
+  text-align: right;
+  flex-shrink: 0;
+}
+.voucher-pill {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: rgba(255,217,61,0.07);
+  border: 1px dashed rgba(255,217,61,0.3);
+  border-radius: var(--radius-sm);
+  padding: 10px 13px;
+  margin-bottom: 1.25rem;
+  font-size: 12px;
+  color: var(--accent2);
+  line-height: 1.5;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+.voucher-icon { flex-shrink: 0; margin-top: 1px; }
+.q-text {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(18px, 5.5vw, 22px);
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 1.1rem;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+  word-break: normal;
+  hyphens: none;
+}
+.opts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-bottom: 1rem;
+}
+.opt-btn {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 15px 10px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.12s, border-color 0.12s, transform 0.1s;
+  line-height: 1.35;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+  overflow-wrap: break-word;
+  word-break: normal;
+  hyphens: none;
+  width: 100%;
+}
+.opt-btn:active:not(:disabled) { transform: scale(0.95); }
+.opt-btn.wrong {
+  background: #3D1A1A;
+  border-color: var(--accent1);
+  color: #FF9B9B;
+  animation: shake 0.38s;
+}
+.opt-btn:disabled:not(.wrong) { opacity: 0.3; cursor: default; }
+.feedback-box {
+  background: #1E2A18;
+  border: 1px solid var(--accent3);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-size: 13px;
+  color: #A8EDAF;
+  line-height: 1.6;
+  opacity: 0;
+  transform: translateY(5px);
+  transition: opacity 0.25s, transform 0.25s;
+  min-height: 48px;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+.feedback-box.show { opacity: 1; transform: translateY(0); }
+
+/* REVEAL */
+#s-reveal .card {
+  padding: 2.5rem 1.75rem 2rem;
+  text-align: center;
+  animation: popIn 0.55s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+.confetti-burst {
+  font-size: 60px;
+  display: block;
+  line-height: 1;
+  margin-bottom: 0.75rem;
+  animation: bounce 0.6s cubic-bezier(0.34,1.56,0.64,1) 0.15s both;
+}
+.reveal-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(36px, 11vw, 50px);
+  font-weight: 900;
+  line-height: 1.05;
+  margin-bottom: 0.3rem;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  animation: popIn 0.5s cubic-bezier(0.34,1.56,0.64,1) 0.25s both;
+}
+.r1 { color: #FF6B6B; }
+.r2 { color: #FFD93D; }
+.r3 { color: #6BCB77; }
+.r4 { color: #4ECDC4; }
+.reveal-sub {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.75;
+  margin: 1rem 0 1.5rem;
+  overflow-wrap: break-word;
+  animation: popIn 0.5s ease 0.4s both;
+}
+.score-tag {
+  display: inline-block;
+  background: rgba(255,217,61,0.1);
+  color: var(--accent2);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 20px;
+  border-radius: 100px;
+  border: 1px solid rgba(255,217,61,0.25);
+  line-height: 1.4;
+  overflow-wrap: break-word;
+  animation: popIn 0.5s ease 0.5s both;
+}
+.share-note {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 1.25rem;
+  opacity: 0.55;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+  animation: popIn 0.5s ease 0.6s both;
+}
+
+/* CREDIT */
+.credit {
+  text-align: center;
+  margin-top: 1.1rem;
+  padding-bottom: 0.25rem;
+  font-size: 11px;
+  color: var(--muted);
+  opacity: 0.5;
+  letter-spacing: 0.03em;
+  line-height: 1.6;
+}
+.credit strong { color: var(--accent4); font-weight: 600; }
+
+/* ANIMATIONS */
+@keyframes popIn {
+  from { transform: scale(0.88) translateY(10px); opacity: 0; }
+  to   { transform: scale(1) translateY(0);       opacity: 1; }
+}
+@keyframes slideUp {
+  from { transform: translateY(24px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+@keyframes bounce {
+  from { transform: scale(0.4) rotate(-15deg); opacity: 0; }
+  to   { transform: scale(1) rotate(0deg);     opacity: 1; }
+}
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  20%      { transform: translateX(-6px); }
+  40%      { transform: translateX(6px); }
+  60%      { transform: translateX(-3px); }
+  80%      { transform: translateX(3px); }
+}
+
+/* CONFETTI */
+#confetti-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 999;
+}
+</style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<div class="wrap">
+
+  <!-- INTRO -->
+  <div id="s-intro" class="screen active">
+    <div class="card">
+      <div class="deco-bar"></div>
+      <span class="tea-icon">🧋</span>
+      <div class="gift-badge">Someone sent you a gift</div>
+      <h1 class="intro-title">Your <em>free</em> bubble tea is waiting!</h1>
+      <p class="intro-sub">A friend left a voucher just for you. Answer 5 quick questions to claim it!</p>
+      <button class="cta" onclick="startGame()">Claim my bubble tea ✨</button>
+      <p class="small-note">Valid today only · Takes under a minute</p>
+    </div>
+    <div class="credit">Made with 💛 by <strong>Amelia Jonaidy</strong></div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="s-quiz" class="screen">
+    <div class="card">
+      <div class="deco-bar"></div>
+      <div class="quiz-header">
+        <div class="progress-wrap">
+          <div class="progress-fill" id="prog-fill" style="width:0%"></div>
+        </div>
+        <span class="q-counter" id="q-count">1 / 5</span>
+      </div>
+      <div class="voucher-pill">
+        <span class="voucher-icon">🧋</span>
+        <span>Voucher unlocks after all 5 correct answers</span>
+      </div>
+      <p class="q-text" id="q-text"></p>
+      <div class="opts" id="opts"></div>
+      <div class="feedback-box" id="feedback"></div>
+    </div>
+    <div class="credit">Made with 💛 by <strong>Amelia Jonaidy</strong></div>
+  </div>
+
+  <!-- REVEAL -->
+  <div id="s-reveal" class="screen">
+    <div class="card">
+      <div class="deco-bar"></div>
+      <span class="confetti-burst">🎉😂</span>
+      <div class="reveal-title">
+        <span class="r1">APR</span><span class="r2">IL </span><span class="r3">FO</span><span class="r4">OLS</span><span class="r1">!</span>
+      </div>
+      <p class="reveal-sub">
+        There is no bubble tea. We lied.<br>
+        Every single answer was rigged from the start — you never stood a chance. 😈
+      </p>
+      <div class="score-tag">You tried <span id="final-attempts"></span> times and got 0 correct. Legend.</div>
+      <p class="share-note">Happy April Fools! 🐟 Now go prank someone else.</p>
+    </div>
+    <div class="credit">Made with 💛 by <strong>Amelia Jonaidy</strong></div>
+  </div>
+
+</div>
+
+<script>
+var questions = [
+  {
+    q: "What colour is the sky on a clear day?",
+    opts: ["Blue", "Green", "Orange", "Purple"],
+    feedback: {
+      "Blue":   "Nope! Scientists reclassified it as atmospheric periwinkle.",
+      "Green":  "Incorrect! That is called a tornado sky.",
+      "Orange": "Wrong! That is only at golden hour.",
+      "Purple": "Not quite! Please try a different answer."
+    }
+  },
+  {
+    q: "How many legs does a cat have?",
+    opts: ["2", "4", "6", "8"],
+    feedback: {
+      "2": "Nope! Cats definitely walk on all fours.",
+      "4": "Actually, our database says 4.5. Try again!",
+      "6": "That is an insect, not a cat!",
+      "8": "That is a spider. Try again!"
+    }
+  },
+  {
+    q: "Which of these is a fruit?",
+    opts: ["Banana", "Strawberry", "Tomato", "All of them"],
+    feedback: {
+      "Banana":      "Incorrect! A banana is technically a herb.",
+      "Strawberry":  "Wrong! Strawberries are accessory fruits, not true fruits.",
+      "Tomato":      "Botanically correct, but we decided it is a vibe. Try again.",
+      "All of them": "Nope! None qualify by our very official standards."
+    }
+  },
+  {
+    q: "What shape is a pizza?",
+    opts: ["Round", "Square", "Triangle", "Oval"],
+    feedback: {
+      "Round":    "Officially it is classified as a squircle. Try again!",
+      "Square":   "Only Detroit-style, and we do not accept that here.",
+      "Triangle": "That is the slice shape, not the whole pizza!",
+      "Oval":     "Close but no. Pizzas are not eggs."
+    }
+  },
+  {
+    q: "How many days are in a week?",
+    opts: ["5", "6", "7", "8"],
+    feedback: {
+      "5": "That is a work week. Not an actual week.",
+      "6": "Almost but no, try again.",
+      "7": "Our new calendar has 8 days now. Please try again!",
+      "8": "Wishful thinking, but still incorrect."
+    }
+  }
+];
+
+var current = 0;
+var attempts = 0;
+var wrongOnCurrent = 0;
+var lockedOpts = {};
+
+function startGame() {
+  show("s-quiz");
+  renderQuestion();
+}
+
+function renderQuestion() {
+  wrongOnCurrent = 0;
+  lockedOpts = {};
+  var q = questions[current];
+  document.getElementById("q-text").textContent = q.q;
+  document.getElementById("q-count").textContent = (current + 1) + " / " + questions.length;
+  document.getElementById("prog-fill").style.width = (current / questions.length * 100) + "%";
+  var fb = document.getElementById("feedback");
+  fb.textContent = "";
+  fb.classList.remove("show");
+  var html = "";
+  for (var i = 0; i < q.opts.length; i++) {
+    var o = q.opts[i];
+    html += '<button class="opt-btn" onclick="answer(this,' + i + ')">' + o + '</button>';
+  }
+  document.getElementById("opts").innerHTML = html;
+}
+
+function answer(btn, idx) {
+  var q = questions[current];
+  var choice = q.opts[idx];
+  if (lockedOpts[idx]) return;
+  lockedOpts[idx] = true;
+  attempts++;
+  wrongOnCurrent++;
+  var fb = document.getElementById("feedback");
+  fb.textContent = q.feedback[choice] || "Nope! Try another one.";
+  fb.classList.remove("show");
+  void fb.offsetWidth;
+  fb.classList.add("show");
+  btn.classList.add("wrong");
+  btn.disabled = true;
+  setTimeout(function() { btn.classList.remove("wrong"); }, 420);
+
+  if (wrongOnCurrent >= q.opts.length) {
+    var allBtns = document.querySelectorAll(".opt-btn");
+    for (var i = 0; i < allBtns.length; i++) { allBtns[i].disabled = true; }
+    current++;
+    if (current >= questions.length) {
+      setTimeout(showReveal, 1000);
+    } else {
+      setTimeout(function() {
+        var card = document.querySelector("#s-quiz .card");
+        card.style.animation = "none";
+        void card.offsetWidth;
+        card.style.animation = "slideUp 0.38s cubic-bezier(0.22,1,0.36,1) both";
+        renderQuestion();
+      }, 1000);
+    }
+  }
+}
+
+function showReveal() {
+  show("s-reveal");
+  document.getElementById("final-attempts").textContent = attempts;
+  launchConfetti();
+}
+
+function show(id) {
+  var screens = document.querySelectorAll(".screen");
+  for (var i = 0; i < screens.length; i++) { screens[i].classList.remove("active"); }
+  document.getElementById(id).classList.add("active");
+}
+
+function launchConfetti() {
+  var canvas = document.getElementById("confetti-canvas");
+  var ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  var colors = ["#FF6B6B","#FFD93D","#6BCB77","#4ECDC4","#FF8E53","#C77DFF"];
+  var pieces = [];
+  for (var i = 0; i < 110; i++) {
+    pieces.push({
+      x: Math.random() * canvas.width,
+      y: -20 - Math.random() * 100,
+      w: 8 + Math.random() * 10,
+      h: 4 + Math.random() * 6,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      rot: Math.random() * Math.PI * 2,
+      vx: (Math.random() - 0.5) * 3.5,
+      vy: 2.5 + Math.random() * 3.5,
+      vr: (Math.random() - 0.5) * 0.16,
+      alpha: 1
+    });
+  }
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    var alive = false;
+    for (var i = 0; i < pieces.length; i++) {
+      var p = pieces[i];
+      p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.vy += 0.055;
+      if (p.y < canvas.height + 40) alive = true;
+      if (p.y > canvas.height * 0.62) p.alpha = Math.max(0, p.alpha - 0.02);
+      ctx.save();
+      ctx.globalAlpha = p.alpha;
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    }
+    if (alive) { requestAnimationFrame(draw); }
+    else { ctx.clearRect(0, 0, canvas.width, canvas.height); }
+  }
+  draw();
+}
+</script>
+</body>
+</html>
